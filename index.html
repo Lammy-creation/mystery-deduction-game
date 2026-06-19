@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blackout - A Mystery Deduction Puzzle</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="game-container">
+        <div id="main-screen" class="screen">
+            <div class="header">
+                <h1 id="location-name">Coastal Town</h1>
+                <div class="time-display" id="time-display">11:43 PM - The Night of the Blackout</div>
+            </div>
+
+            <div class="content-area">
+                <div id="location-description" class="description"></div>
+                <div class="action-buttons">
+                    <button class="btn btn-explore" id="explore-btn">🔍 Search Area</button>
+                    <button class="btn btn-talk" id="talk-btn">💬 Talk to NPCs</button>
+                    <button class="btn btn-inventory" id="inventory-btn">📋 Notebook</button>
+                    <button class="btn btn-map" id="map-btn">🗺️ Map</button>
+                </div>
+            </div>
+            <div class="location-exits" id="exits-container"></div>
+        </div>
+
+        <div id="map-screen" class="screen hidden">
+            <div class="header">
+                <h2>Town Map</h2>
+                <button class="close-btn" id="close-map">✕</button>
+            </div>
+            <div id="map-content" class="map-grid"></div>
+        </div>
+
+        <div id="notebook-screen" class="screen hidden">
+            <div class="header">
+                <h2>Detective's Notebook</h2>
+                <button class="close-btn" id="close-notebook">✕</button>
+            </div>
+            <div class="notebook-content">
+                <div class="tabs">
+                    <button class="tab-btn active" data-tab="clues">📝 Clues</button>
+                    <button class="tab-btn" data-tab="statements">💭 Statements</button>
+                    <button class="tab-btn" data-tab="theory">🔍 Theory</button>
+                </div>
+                <div id="clues-tab" class="tab-content active">
+                    <div id="clues-list"></div>
+                </div>
+                <div id="statements-tab" class="tab-content">
+                    <div id="statements-list"></div>
+                </div>
+                <div id="theory-tab" class="tab-content">
+                    <div id="theory-content"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="dialogue-screen" class="screen hidden">
+            <div class="dialogue-container">
+                <div class="speaker-info">
+                    <h3 id="speaker-name"></h3>
+                    <p id="speaker-role"></p>
+                </div>
+                <div id="dialogue-text" class="dialogue-text"></div>
+                <div id="dialogue-options" class="dialogue-options"></div>
+            </div>
+        </div>
+
+        <div id="investigation-screen" class="screen hidden">
+            <div class="header">
+                <h2>Search Area</h2>
+                <button class="close-btn" id="close-investigation">✕</button>
+            </div>
+            <div id="investigation-content" class="investigation-grid"></div>
+        </div>
+
+        <div id="solution-screen" class="screen hidden">
+            <div class="header"><h2>Solve the Mystery</h2></div>
+            <div id="solution-content"></div>
+        </div>
+
+        <div id="hint-panel" class="hint-panel">
+            <button id="hint-btn" class="hint-button">💡 Hint</button>
+            <div id="hint-text" class="hint-text hidden"></div>
+        </div>
+    </div>
+
+    <script src="game-data.js"></script>
+    <script src="game-engine.js"></script>
+    <script src="ui-manager.js"></script>
+</body>
+</html>
